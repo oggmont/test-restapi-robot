@@ -1,0 +1,90 @@
+[project]
+name = "test-restapi-robot"
+version = "1.0.0"
+description = "Runlist REST API tests in Robot Framework (Gherkin), built from design-system-runlist/API-Test-Design.md"
+readme = "README.md"
+requires-python = ">=3.13,<3.15"
+dependencies = [
+    "robotframework>=7.5,<8",
+    "robotframework-pabot>=5.2",
+    "robotframework-pythonlibcore>=4.4",
+    "allure-robotframework>=2.16",
+    "requests>=2.34",
+    "jsonschema>=4.26",
+    "referencing>=0.37",
+    "jmespath>=1.0",
+    "python-dotenv>=1.1",
+]
+
+[dependency-groups]
+dev = [
+    "robotframework-robocop>=9.5",
+    "ruff>=0.14",
+    "yamllint>=1.37",
+]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+# The framework is installed (editable) into .venv, so `runlist` imports everywhere: robot, pabot's
+# suite discovery, libdoc, the IDE and the scripts.
+packages = ["lib/runlist"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+src = ["lib", "selftest", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "ANN", "BLE", "PL"]
+ignore = [
+    "ANN401",   # Any: Robot hands keywords arbitrary values
+    "PLR0913",  # keywords take many optional arguments
+    "PLR2004",  # magic values in checks are the contract's
+    "PLR0917",  # keyword signatures mirror their steps' arguments
+    "PLR0911",  # actor lookup returns early per kind of caller
+    "PLC0415",  # Robot is imported lazily where the module also runs outside Robot
+    "RUF001",   # the docs use typographic characters (…, ’)
+    "RUF002",
+    "RUF003",
+]
+
+[tool.robocop.lint]
+select = []
+ignore = [
+    "too-long-test-case",          # a design case may need several When/Then pairs
+    "too-many-calls-in-test-case",
+    "line-too-long",               # JSON bodies stay on one line, readable as the request
+    "not-capitalized-test-case-title",
+    "missing-doc-test-case",       # the test name and the design's case ID are the documentation
+    "missing-doc-keyword",
+    "too-many-test-cases",         # one suite per endpoint group, as in the design
+    "file-too-long",
+    "unused-variable",
+    "possible-variable-overwriting",
+    "inconsistent-variable-name",
+    "non-local-variables-should-be-uppercase",
+    "no-suite-variable",
+    "no-test-variable",
+    "unused-keyword",
+    "missing-doc-resource-file",
+    "too-many-arguments",
+    "no-global-variable",
+    "replace-set-variable-with-var",
+    "can-be-resource-file",
+    "undefined-argument-default",
+    "wrong-case-in-keyword-name",
+    "wrong-case-in-keyword-call",       # Gherkin steps read as sentences: "Then the API answers 200"
+    "underscore-in-keyword-name",       # steps name JSON fields: "the value of share_token is a UUID"
+    "not-allowed-char-in-name",         # suite names carry case IDs and ranges
+    "keyword-name-is-reserved-word",
+    "bdd-without-keyword-call",
+    "unused-argument",
+]
+
+[tool.robocop.format]
+space-count = 4
+# finding IDs (F-01) and case IDs keep their case, as in docs/FINDINGS.md and the design
+configure = ["NormalizeTags.enabled=False"]

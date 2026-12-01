@@ -1,0 +1,5 @@
+# Settings for the RobotCode IDE extension (VS Code, IntelliJ): it resolves the library, the resource
+# and every Gherkin step from these paths. The command line uses config/common.args (see Makefile).
+paths = ["tests"]
+python-path = ["lib", "resources", "selftest"]
+output-dir = "reports"

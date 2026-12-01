@@ -1,0 +1,30 @@
+# Options every run shares (robot and pabot): make, scripts/pipeline.sh and the workflow use them.
+--pythonpath lib
+--pythonpath resources
+--prerunmodifier runlist.modifiers.CaseTags
+--name Runlist API
+--outputdir reports
+--output output.xml
+--xunit xunit.xml
+--loglevel DEBUG:INFO
+--listener allure_robotframework:reports/allure-results
+--tagstatinclude p1
+--tagstatinclude p2
+--tagstatinclude p3
+--tagstatinclude known-issue
+--tagstatcombine happy
+--tagstatcombine unauth
+--tagstatcombine invalid
+--tagstatcombine empty
+--tagstatcombine notfound
+--tagstatcombine forbidden
+--tagstatcombine precondition
+--tagstatcombine conflict
+--tagstatcombine limit
+--tagdoc p1:Smoke: every endpoint's first happy path (H1). Every build.
+--tagdoc p2:Every other case. Every build.
+--tagdoc p3:Limit cases and slow cases. Nightly or before a release.
+--tagdoc known-issue:The API differs from the design: see docs/FINDINGS.md. Reported as SKIP unless KNOWN_ISSUES=fail.
+--tagdoc admin:Opt-in: needs the admin credentials and leaves catalog rows in the dev database.
+--tagdoc serial:Compares a shared counter; holds a lock so no two run at once.
+--consolecolors on
