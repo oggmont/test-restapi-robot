@@ -136,7 +136,6 @@ T-ADM-03-H1 An album with its artists and genres
     And the list genres is not empty
 
 T-ADM-03-I1 Two primary genres
-    [Tags]    known-issue    F-10
     Given an artist created by the admin
     When the admin sends POST /admin/albums
     ...    json={"title": "Two primaries ${RUN}", "artist_id": ${ARTIST.id}, "artists": [{"artist_id": ${ARTIST.id}, "role": "main"}], "genres": [{"genre_id": ${CATALOG.genre_id}, "is_primary": true}, {"genre_id": ${CATALOG.other_genre_id}, "is_primary": true}]}
@@ -155,7 +154,6 @@ T-ADM-03-I3 An unknown artist
     Then the API answers 422
 
 T-ADM-03-I4 release_year doesn't match release_date
-    [Tags]    known-issue    F-09
     Given an artist created by the admin
     When the admin sends POST /admin/albums
     ...    json={"title": "Mismatch ${RUN}", "artist_id": ${ARTIST.id}, "release_date": "2003-11-17", "release_year": 1999, "artists": [{"artist_id": ${ARTIST.id}, "role": "main"}], "genres": [{"genre_id": ${CATALOG.genre_id}, "is_primary": true}]}

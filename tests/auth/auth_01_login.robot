@@ -20,8 +20,7 @@ T-AUTH-01-H1 Log in with the username
     And the header Pragma is no-cache
 
 T-AUTH-01-H1b The refresh token's lifetime is refresh_expires_in, 14 days
-    [Documentation]    Split from H1 so that F-01 (the field's name) fails one case, not every login.
-    [Tags]    known-issue    F-01
+    [Documentation]    The field's name checked on its own, apart from H1.
     Given a fresh user
     When anon sends POST /auth/login    json={"username": "${FRESH}", "password": "${PW}"}
     Then the API answers 200

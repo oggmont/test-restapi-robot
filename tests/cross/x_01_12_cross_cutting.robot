@@ -70,7 +70,6 @@ X-08 Paging rules on every paged list
 
 X-08b A limit of the wrong type on every paged list
     [Documentation]    API-Design.md (Pagination): ``?limit=abc`` answers ``400``.
-    [Tags]    known-issue    F-03
     [Template]    A limit of the wrong type is a bad request on
     FOR    ${list}    IN    @{PAGED_LISTS}
         ${list}
@@ -105,7 +104,7 @@ X-11 CORS: the UI's origin is allowed
     And the header Access-Control-Allow-Headers contains if-match
 
 X-11b CORS: another origin gets no Access-Control-Allow-Origin, and an error envelope
-    [Tags]    p3    known-issue    F-05
+    [Tags]    p3
     When anon sends OPTIONS /playlists    Origin=https://evil.example    Access-Control-Request-Method=POST
     Then the header Access-Control-Allow-Origin is absent
 

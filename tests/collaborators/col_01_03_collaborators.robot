@@ -47,7 +47,6 @@ T-COL-01-E1 No collaborators
     And the page is empty
 
 T-COL-01-U1 No token
-    [Tags]    known-issue    F-06
     When anon sends GET /playlists/${PL_PUBLIC}/collaborators
     Then the API answers 401 unauthorized
 
@@ -163,11 +162,10 @@ T-COL-03-N1 An unknown user
     Then the API answers 404 not_found
 
 T-COL-03-N1b The user isn't a collaborator
-    [Documentation]    Q-T-04: the test expects ``404``.
-    [Tags]    known-issue    F-07
+    [Documentation]    Q-T-04, answered: like the other idempotent deletes, nothing to remove is ``204``.
     Given a fresh shared playlist
     When the owner sends DELETE /playlists/${PL_FRESH}/collaborators/${STRANGER}
-    Then the API answers 404
+    Then the API answers 204
 
 T-COL-03-N2 A stranger, private playlist
     Given a fresh shared playlist

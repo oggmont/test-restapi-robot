@@ -37,7 +37,6 @@ T-AUTH-02-I2 Unknown token
     Then the API answers 401 invalid_grant
 
 T-AUTH-02-I3 An access token instead of a refresh token
-    [Tags]    known-issue    F-02
     Given a fresh user
     When anon sends POST /auth/refresh    json={"refresh_token": "${FRESH.token}"}
     Then the API answers 401 invalid_grant

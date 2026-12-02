@@ -150,7 +150,6 @@ T-FOL-07-U1 No token
     Then the API answers 401 unauthorized
 
 T-FOL-08-H1 Favorites, oldest first by default
-    [Tags]    known-issue    F-08
     Given a fresh user who favorited playlists named c, A, b
     When the fresh user sends GET /me/following/playlists
     Then the API answers 200
